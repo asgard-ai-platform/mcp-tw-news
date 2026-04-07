@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "tw-news": {
+      "command": "python3",
+      "args": ["mcp_server.py"],
+      "cwd": "${PWD}",
+      "env": {
+        "PYTHONPATH": "${PWD}"
+      }
+    }
+  }
+}

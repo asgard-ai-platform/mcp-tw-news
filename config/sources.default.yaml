@@ -1,0 +1,317 @@
+version: 1
+
+defaults:
+  country: TW
+  language: zh-TW
+  enabled: true
+  poll_interval_sec: 900
+  timeout_sec: 15
+  user_agent: "tw-news-mcp/0.1"
+
+sources:
+  - id: cna
+    name: "中央社"
+    homepage: "https://www.cna.com.tw/"
+    rss_index_url: "https://www.cna.com.tw/about/rss.aspx"
+    is_official: true
+    is_aggregator: false
+    country: TW
+    language: zh-TW
+    enabled: true
+    notes: "官方分類 RSS，可直接使用"
+    feeds:
+      - feed_id: cna-politics
+        title: "政治"
+        category: "政治"
+        feed_url: "https://feeds.feedburner.com/rsscna/politics"
+        enabled: true
+        poll_interval_sec: 600
+      - feed_id: cna-world
+        title: "國際"
+        category: "國際"
+        feed_url: "https://feeds.feedburner.com/rsscna/intworld"
+        enabled: true
+        poll_interval_sec: 600
+      - feed_id: cna-mainland
+        title: "兩岸"
+        category: "兩岸"
+        feed_url: "https://feeds.feedburner.com/rsscna/mainland"
+        enabled: true
+        poll_interval_sec: 600
+      - feed_id: cna-finance
+        title: "產經證券"
+        category: "財經"
+        feed_url: "https://feeds.feedburner.com/rsscna/finance"
+        enabled: true
+        poll_interval_sec: 600
+      - feed_id: cna-technology
+        title: "科技"
+        category: "科技"
+        feed_url: "https://feeds.feedburner.com/rsscna/technology"
+        enabled: true
+        poll_interval_sec: 600
+      - feed_id: cna-life
+        title: "生活"
+        category: "生活"
+        feed_url: "https://feeds.feedburner.com/rsscna/lifehealth"
+        enabled: true
+        poll_interval_sec: 600
+      - feed_id: cna-social
+        title: "社會"
+        category: "社會"
+        feed_url: "https://feeds.feedburner.com/rsscna/social"
+        enabled: true
+        poll_interval_sec: 600
+      - feed_id: cna-local
+        title: "地方"
+        category: "地方"
+        feed_url: "https://feeds.feedburner.com/rsscna/local"
+        enabled: true
+        poll_interval_sec: 600
+      - feed_id: cna-culture
+        title: "文化"
+        category: "文化"
+        feed_url: "https://feeds.feedburner.com/rsscna/culture"
+        enabled: true
+        poll_interval_sec: 600
+      - feed_id: cna-sport
+        title: "運動"
+        category: "運動"
+        feed_url: "https://feeds.feedburner.com/rsscna/sport"
+        enabled: true
+        poll_interval_sec: 600
+      - feed_id: cna-stars
+        title: "娛樂"
+        category: "娛樂"
+        feed_url: "https://feeds.feedburner.com/rsscna/stars"
+        enabled: true
+        poll_interval_sec: 600
+
+  - id: ettoday
+    name: "ETtoday 新聞雲"
+    homepage: "https://www.ettoday.net/"
+    rss_index_url: "https://www.ettoday.net/events/news-express/epaper.php"
+    is_official: true
+    is_aggregator: false
+    country: TW
+    language: zh-TW
+    enabled: true
+    notes: "官方 RSS 索引頁分類很多，已對應常用分類"
+    feeds:
+      - feed_id: ettoday-breaking
+        title: "即時新聞"
+        category: "即時"
+        feed_url: "https://feeds.feedburner.com/ettoday/realtime"
+        enabled: true
+      - feed_id: ettoday-politics
+        title: "政治新聞"
+        category: "政治"
+        feed_url: "https://feeds.feedburner.com/ettoday/news"
+        enabled: true
+      - feed_id: ettoday-finance
+        title: "財經新聞"
+        category: "財經"
+        feed_url: "https://feeds.feedburner.com/ettoday/finance"
+        enabled: true
+      - feed_id: ettoday-world
+        title: "國際新聞"
+        category: "國際"
+        feed_url: "https://feeds.feedburner.com/ettoday/global"
+        enabled: true
+      - feed_id: ettoday-social
+        title: "社會新聞"
+        category: "社會"
+        feed_url: "https://feeds.feedburner.com/ettoday/society"
+        enabled: true
+      - feed_id: ettoday-life
+        title: "生活新聞"
+        category: "生活"
+        feed_url: "https://feeds.feedburner.com/ettoday/lifestyle"
+        enabled: true
+      - feed_id: ettoday-sports
+        title: "體育新聞"
+        category: "體育"
+        feed_url: "https://feeds.feedburner.com/ettoday/sport"
+        enabled: true
+      - feed_id: ettoday-entertainment
+        title: "影劇新聞"
+        category: "娛樂"
+        feed_url: "https://feeds.feedburner.com/ettoday/star"
+        enabled: true
+      - feed_id: ettoday-3c
+        title: "3C 新聞"
+        category: "科技"
+        feed_url: "https://feeds.feedburner.com/ettoday/teck3c"
+        enabled: true
+      - feed_id: ettoday-ai
+        title: "AI 科技"
+        category: "科技"
+        feed_url: "https://www.ettoday.net/rssfeed/ai.xml"
+        enabled: true
+
+  - id: storm
+    name: "風傳媒"
+    homepage: "https://www.storm.mg/"
+    rss_index_url: "https://www.storm.mg/feed"
+    is_official: true
+    is_aggregator: false
+    country: TW
+    language: zh-TW
+    enabled: true
+    notes: "官方 RSS 訂閱頁頻道 RSS 由站內 API 提供"
+    feeds:
+      - feed_id: storm-news
+        title: "新聞"
+        category: "綜合"
+        feed_url: "https://www.storm.mg/api/getRss/channel_id/2?path=https%3A%2F%2Fwww.storm.mg%2Farticle"
+        enabled: true
+      - feed_id: storm-opinion
+        title: "評論"
+        category: "評論"
+        feed_url: "https://www.storm.mg/api/getRss/channel_id/3?path=https%3A%2F%2Fwww.storm.mg%2Farticle"
+        enabled: true
+      - feed_id: storm-business
+        title: "財經"
+        category: "財經"
+        feed_url: "https://www.storm.mg/api/getRss/channel_id/4?path=https%3A%2F%2Fwww.storm.mg%2Farticle"
+        enabled: true
+      - feed_id: storm-life
+        title: "風生活"
+        category: "生活"
+        feed_url: "https://www.storm.mg/api/getRss/channel_id/5?path=https%3A%2F%2Fwww.storm.mg%2Farticle"
+        enabled: true
+
+  - id: pts
+    name: "公視"
+    homepage: "https://news.pts.org.tw/"
+    rss_index_url: "https://about.pts.org.tw/rss/index.html"
+    is_official: true
+    is_aggregator: false
+    country: TW
+    language: zh-TW
+    enabled: true
+    notes: "官方 RSS 服務頁，適合做公共媒體來源"
+    feeds:
+      - feed_id: pts-main
+        title: "公視新聞"
+        category: "綜合"
+        feed_url: "https://about.pts.org.tw/rss/XML/newsfeed.xml"
+        enabled: true
+
+  - id: udn
+    name: "聯合新聞網"
+    homepage: "https://udn.com/"
+    rss_index_url: "https://mobile.udn.com/rss/"
+    is_official: true
+    is_aggregator: false
+    country: TW
+    language: zh-TW
+    enabled: true
+    notes: "udn 系統 RSS 很多，可依子站拆 source 或先統一放在 udn"
+    feeds:
+      - feed_id: udn-global
+        title: "轉角國際 / 全球"
+        category: "國際"
+        feed_url: "__FILL_FROM_GLOBAL_UDN_INDEX__"
+        source_page: "https://global.udn.com/global_vision/index/new"
+        enabled: true
+      - feed_id: udn-main
+        title: "聯合新聞網主新聞"
+        category: "綜合"
+        feed_url: "https://udn.com/rssfeed/news/2/6638?ch=news"
+        enabled: true
+
+  - id: ttv
+    name: "台視新聞"
+    homepage: "https://www.ttv.com.tw/"
+    rss_index_url: "https://www.ttv.com.tw/group/15/rss/default.asp"
+    is_official: true
+    is_aggregator: false
+    country: TW
+    language: zh-TW
+    enabled: true
+    notes: "官方 RSS 頁有政治、財經、社會、娛樂、國際、體育、生活、地方、氣象、健康"
+    feeds:
+      - feed_id: ttv-main
+        title: "台視新聞"
+        category: "綜合"
+        feed_url: "https://www.ttv.com.tw/rss/RSSHandler.ashx?d=news"
+        enabled: true
+      - feed_id: ttv-politics
+        title: "政治新聞"
+        category: "政治"
+        feed_url: "https://www.ttv.com.tw/rss/RSSHandler.ashx?d=news&t=A"
+        enabled: true
+      - feed_id: ttv-finance
+        title: "財經新聞"
+        category: "財經"
+        feed_url: "https://www.ttv.com.tw/rss/RSSHandler.ashx?d=news&t=B"
+        enabled: true
+
+  - id: businessweekly
+    name: "商業周刊"
+    homepage: "https://www.businessweekly.com.tw/"
+    rss_index_url: "https://www.businessweekly.com.tw/RSS"
+    is_official: true
+    is_aggregator: false
+    country: TW
+    language: zh-TW
+    enabled: false
+    notes: "適合第二階段補進財經與深度內容"
+    feeds:
+      - feed_id: bw-main
+        title: "商周主內容"
+        category: "財經"
+        feed_url: "https://www.businessweekly.com.tw/feedsec.aspx?feedid=10&channelid=15"
+        enabled: true
+
+  - id: technews
+    name: "科技新報"
+    homepage: "https://technews.tw/"
+    rss_index_url: "https://technews.tw/news-rss/"
+    is_official: true
+    is_aggregator: false
+    country: TW
+    language: zh-TW
+    enabled: false
+    notes: "適合第二階段補科技產業"
+    feeds:
+      - feed_id: technews-main
+        title: "科技新報"
+        category: "科技"
+        feed_url: "https://technews.tw/tn-rss/"
+        enabled: true
+
+  - id: trendforce
+    name: "TrendForce 集邦科技"
+    homepage: "https://www.trendforce.com.tw/"
+    rss_index_url: "https://www.trendforce.com.tw/presscenter/rss.html"
+    is_official: true
+    is_aggregator: false
+    country: TW
+    language: zh-TW
+    enabled: false
+    notes: "偏半導體、科技產業、研究機構新聞稿與產業資訊"
+    feeds:
+      - feed_id: trendforce-press
+        title: "新聞稿"
+        category: "科技"
+        feed_url: "https://www.trendforce.com.tw/feed/Emerging_technology.html"
+        enabled: true
+
+  - id: pchome_news
+    name: "PChome Online 新聞"
+    homepage: "https://news.pchome.com.tw/"
+    rss_index_url: "https://news.pchome.com.tw/member_rss/"
+    is_official: true
+    is_aggregator: true
+    country: TW
+    language: zh-TW
+    enabled: false
+    notes: "入口型聚合新聞，建議標記 aggregator，避免和原始媒體重複"
+    feeds:
+      - feed_id: pchome-latest
+        title: "最新新聞"
+        category: "綜合"
+        feed_url: "https://news.pchome.com.tw/rss/new"
+        enabled: true
