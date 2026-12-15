@@ -22,43 +22,35 @@
 - **記憶體快取與健康追蹤** — 遵守每個 feed 的 polling interval，並回報失敗次數、延遲、stale 狀態與最後成功抓取時間
 - **可設定來源目錄** — 可載入 `config/sources.resolved.yaml`、`config/sources.default.yaml`，或透過 `CONFIG_FILE` 指定自訂 YAML
 
-## 可用工具
+## 快速開始
 
-| 工具 | 說明 |
-|---|---|
-| `list_sources` | 列出已註冊媒體來源。回傳 `total` 與 `sources[]`，每個來源包含 `id`、`name`、`enabled`、`is_official`、`available_categories_count`。 |
-| `list_feeds` | 列出 feed，可用 `source_id` 篩選。回傳 `feed_id`、`source_id`、`source_name`、`title`、`category`、`enabled`、`is_placeholder_url`。 |
-| `fetch_feed` | 依 `feed_id` 抓取單一 feed 的正規化文章。接受 `limit`（上限 100）與 `force_refresh`；回傳 `fetched_at`、`from_cache`、`limit` 與 `articles[]`。 |
-| `fetch_latest_news` | 跨 feed 聚合最新文章。可用 `source_ids`、`categories`、`since`、`limit`（上限 200）篩選；依正規化 URL 去重，並回傳 `items[]` 與個別 feed 的 `errors[]`。 |
-| `get_article` | 依 `article_id` 取得目前 server process 已看過的文章 metadata 與摘要。不抓取全文。 |
-| `get_feed_health` | 回傳所有 feed 或單一 `feed_id` 的健康狀態，包含 `status`、`consecutive_failures`、`last_error`、延遲、時間戳與 `is_stale`。 |
-| `refresh_sources` | 強制刷新 feed，可用 `source_ids` 限定來源。回傳每個 feed 的文章數、錯誤與 skip 原因。 |
+### 安裝
 
-## 環境需求
+本套件尚未發布至 PyPI，因此以下指令都是直接從 GitHub 安裝。
+
+**環境需求**
 
 - Python `3.10+`
 - [`uv`](https://github.com/astral-sh/uv)（建議）或 `pip`
 - 能連線到設定檔中的 RSS feed URL
 
-## 安裝
-
-### 方式 1 — `uvx`（不安裝，按需執行）
+#### 方式 1 — `uvx`（不安裝，按需執行）
 
 ```bash
-uvx mcp-tw-news
+uvx --from git+https://github.com/asgard-ai-platform/mcp-tw-news.git mcp-tw-news
 ```
 
-### 方式 2 — `pip` / `uv pip`
+#### 方式 2 — `pip` / `uv pip`
 
 ```bash
-pip install mcp-tw-news
-# 或
-uv pip install mcp-tw-news
+pip install git+https://github.com/asgard-ai-platform/mcp-tw-news.git
+# or
+uv pip install git+https://github.com/asgard-ai-platform/mcp-tw-news.git
 ```
 
 安裝後可直接使用 `mcp-tw-news` 指令。
 
-### 方式 3 — 由原始碼安裝
+#### 方式 3 — 由原始碼安裝
 
 ```bash
 git clone https://github.com/asgard-ai-platform/mcp-tw-news.git
@@ -75,27 +67,9 @@ python3 -m venv .venv
 ./.venv/bin/python3 mcp_server.py
 ```
 
-## 使用方式
-
 伺服器透過 stdio 走 MCP 協定，依你的 client 加入設定：
 
-### Claude Desktop
-
-`~/Library/Application Support/Claude/claude_desktop_config.json`（macOS）
-或 `%APPDATA%\Claude\claude_desktop_config.json`（Windows）：
-
-```json
-{
-  "mcpServers": {
-    "tw-news": {
-      "command": "uvx",
-      "args": ["mcp-tw-news"]
-    }
-  }
-}
-```
-
-### Claude Code
+### 搭配 Claude Code
 
 加到專案 `.mcp.json`：
 
@@ -104,7 +78,7 @@ python3 -m venv .venv
   "mcpServers": {
     "tw-news": {
       "command": "uvx",
-      "args": ["mcp-tw-news"]
+      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-tw-news.git", "mcp-tw-news"]
     }
   }
 }
@@ -127,7 +101,23 @@ python3 -m venv .venv
 }
 ```
 
-### Cursor
+### 搭配 Claude Desktop
+
+`~/Library/Application Support/Claude/claude_desktop_config.json`（macOS）
+或 `%APPDATA%\Claude\claude_desktop_config.json`（Windows）：
+
+```json
+{
+  "mcpServers": {
+    "tw-news": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-tw-news.git", "mcp-tw-news"]
+    }
+  }
+}
+```
+
+### 搭配 Cursor
 
 `~/.cursor/mcp.json`：
 
@@ -136,7 +126,7 @@ python3 -m venv .venv
   "mcpServers": {
     "tw-news": {
       "command": "uvx",
-      "args": ["mcp-tw-news"]
+      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-tw-news.git", "mcp-tw-news"]
     }
   }
 }
@@ -156,7 +146,7 @@ MCP server 是由 client（Claude Desktop、Claude Code、Cursor）啟動的，�
   "mcpServers": {
     "tw-news": {
       "command": "uvx",
-      "args": ["mcp-tw-news"],
+      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-tw-news.git", "mcp-tw-news"],
       "env": {
         "CONFIG_FILE": "/absolute/path/to/sources.resolved.yaml"
       }
@@ -184,6 +174,18 @@ uv run python scripts/bootstrap/resolve_feed_urls.py
 ```
 
 此腳本會寫出 `config/sources.resolved.yaml`，只更新已知 `feed_id`，並在仍有啟用 feed 未解析時以非 0 exit code 結束。
+
+## 工具（7）
+
+| 工具 | 說明 |
+|---|---|
+| `list_sources` | 列出已註冊媒體來源。回傳 `total` 與 `sources[]`，每個來源包含 `id`、`name`、`enabled`、`is_official`、`available_categories_count`。 |
+| `list_feeds` | 列出 feed，可用 `source_id` 篩選。回傳 `feed_id`、`source_id`、`source_name`、`title`、`category`、`enabled`、`is_placeholder_url`。 |
+| `fetch_feed` | 依 `feed_id` 抓取單一 feed 的正規化文章。接受 `limit`（上限 100）與 `force_refresh`；回傳 `fetched_at`、`from_cache`、`limit` 與 `articles[]`。 |
+| `fetch_latest_news` | 跨 feed 聚合最新文章。可用 `source_ids`、`categories`、`since`、`limit`（上限 200）篩選；依正規化 URL 去重，並回傳 `items[]` 與個別 feed 的 `errors[]`。 |
+| `get_article` | 依 `article_id` 取得目前 server process 已看過的文章 metadata 與摘要。不抓取全文。 |
+| `get_feed_health` | 回傳所有 feed 或單一 `feed_id` 的健康狀態，包含 `status`、`consecutive_failures`、`last_error`、延遲、時間戳與 `is_stale`。 |
+| `refresh_sources` | 強制刷新 feed，可用 `source_ids` 限定來源。回傳每個 feed 的文章數、錯誤與 skip 原因。 |
 
 ## 工具使用範例
 
