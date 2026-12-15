@@ -51,3 +51,6 @@ py-modules = ["mcp_server", "app"]
 
 [tool.setuptools.packages.find]
 include = ["config*", "connectors*", "auth*", "tools*", "services*"]
+
+[tool.setuptools.package-data]
+config = ["*.yaml"]
