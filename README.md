@@ -3,16 +3,16 @@
 [![PyPI version](https://img.shields.io/pypi/v/mcp-tw-news)](https://pypi.org/project/mcp-tw-news/)
 [![Python](https://img.shields.io/pypi/pyversions/mcp-tw-news)](https://pypi.org/project/mcp-tw-news/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![MCP](https://img.shields.io/badge/MCP-compatible-blue)](https://modelcontextprotocol.io/)
 [![GitHub stars](https://img.shields.io/github/stars/asgard-ai-platform/mcp-tw-news)](https://github.com/asgard-ai-platform/mcp-tw-news/stargazers)
 [![GitHub issues](https://img.shields.io/github/issues/asgard-ai-platform/mcp-tw-news)](https://github.com/asgard-ai-platform/mcp-tw-news/issues)
 [![GitHub last commit](https://img.shields.io/github/last-commit/asgard-ai-platform/mcp-tw-news)](https://github.com/asgard-ai-platform/mcp-tw-news/commits/main)
-
-An MCP server for aggregating Taiwan news RSS feeds, exposing normalized AI-callable tools over [Model Context Protocol (MCP)](https://modelcontextprotocol.io/).
+[![MCP](https://img.shields.io/badge/MCP-compatible-blue)](https://modelcontextprotocol.io/)
 
 [繁體中文](README.zh-TW.md)
 
-## Features
+An MCP server for aggregating Taiwan news RSS feeds, exposing normalized AI-callable tools over [Model Context Protocol (MCP)](https://modelcontextprotocol.io/).
+
+## What This Does
 
 - **Seven MCP tools** — source/feed discovery, single-feed fetch, cross-source latest-news aggregation, article lookup, feed health, and manual refresh
 - **Taiwan RSS catalog** — v1 includes public feeds from `cna`, `ettoday`, `storm`, `pts`, `udn`, and `ttv`; staged sources include `businessweekly`, `technews`, `trendforce`, and `pchome_news`
@@ -22,43 +22,35 @@ An MCP server for aggregating Taiwan news RSS feeds, exposing normalized AI-call
 - **In-memory cache and health tracking** — respects per-feed polling intervals and reports failures, latency, stale status, and last successful fetch time
 - **Configurable catalog** — load `config/sources.resolved.yaml`, `config/sources.default.yaml`, or a custom YAML file via `CONFIG_FILE`
 
-## Available Tools
+## Quick Start
 
-| Tool | Description |
-|---|---|
-| `list_sources` | List registered media sources. Returns `total` and `sources[]` with `id`, `name`, `enabled`, `is_official`, and `available_categories_count`. |
-| `list_feeds` | List feeds, optionally filtered by `source_id`. Returns `feed_id`, `source_id`, `source_name`, `title`, `category`, `enabled`, and `is_placeholder_url`. |
-| `fetch_feed` | Fetch normalized articles from one feed by `feed_id`. Accepts `limit` (capped at 100) and `force_refresh`; returns `fetched_at`, `from_cache`, `limit`, and `articles[]`. |
-| `fetch_latest_news` | Aggregate latest articles across feeds. Optional filters: `source_ids`, `categories`, `since`, and `limit` (capped at 200). Deduplicates by normalized URL and returns `items[]` plus per-feed `errors[]`. |
-| `get_article` | Return metadata and summary for an article already seen in the current server process by `article_id`. This does not fetch full article text. |
-| `get_feed_health` | Return feed health for all feeds or one `feed_id`, including `status`, `consecutive_failures`, `last_error`, latency, timestamps, and `is_stale`. |
-| `refresh_sources` | Force-refresh feeds, optionally limited to `source_ids`. Returns per-feed counts, errors, and skip reasons. |
+### Install
 
-## Requirements
+This package is not yet published on PyPI, so the commands below install directly from GitHub.
+
+**Requirements**
 
 - Python `3.10+`
 - One of: [`uv`](https://github.com/astral-sh/uv) (recommended) or `pip`
 - Network access to the configured RSS feed URLs
 
-## Installation
-
-### Option 1 — `uvx` (no install, runs on demand)
+#### Option 1 — `uvx` (no install, runs on demand)
 
 ```bash
-uvx mcp-tw-news
+uvx --from git+https://github.com/asgard-ai-platform/mcp-tw-news.git mcp-tw-news
 ```
 
-### Option 2 — `pip` / `uv pip`
+#### Option 2 — `pip` / `uv pip`
 
 ```bash
-pip install mcp-tw-news
+pip install git+https://github.com/asgard-ai-platform/mcp-tw-news.git
 # or
-uv pip install mcp-tw-news
+uv pip install git+https://github.com/asgard-ai-platform/mcp-tw-news.git
 ```
 
 After install, the `mcp-tw-news` console script is available.
 
-### Option 3 — From source
+#### Option 3 — From source
 
 ```bash
 git clone https://github.com/asgard-ai-platform/mcp-tw-news.git
@@ -75,27 +67,9 @@ python3 -m venv .venv
 ./.venv/bin/python3 mcp_server.py
 ```
 
-## Usage
-
 The server speaks MCP over stdio. Add it to your client of choice:
 
-### Claude Desktop
-
-`~/Library/Application Support/Claude/claude_desktop_config.json` (macOS)
-or `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
-
-```json
-{
-  "mcpServers": {
-    "tw-news": {
-      "command": "uvx",
-      "args": ["mcp-tw-news"]
-    }
-  }
-}
-```
-
-### Claude Code
+### Use with Claude Code
 
 Add to your project's `.mcp.json`:
 
@@ -104,7 +78,7 @@ Add to your project's `.mcp.json`:
   "mcpServers": {
     "tw-news": {
       "command": "uvx",
-      "args": ["mcp-tw-news"]
+      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-tw-news.git", "mcp-tw-news"]
     }
   }
 }
@@ -127,7 +101,23 @@ When running from a local checkout during development, you can use the repositor
 }
 ```
 
-### Cursor
+### Use with Claude Desktop
+
+`~/Library/Application Support/Claude/claude_desktop_config.json` (macOS)
+or `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
+
+```json
+{
+  "mcpServers": {
+    "tw-news": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-tw-news.git", "mcp-tw-news"]
+    }
+  }
+}
+```
+
+### Use with Cursor
 
 `~/.cursor/mcp.json`:
 
@@ -136,7 +126,7 @@ When running from a local checkout during development, you can use the repositor
   "mcpServers": {
     "tw-news": {
       "command": "uvx",
-      "args": ["mcp-tw-news"]
+      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-tw-news.git", "mcp-tw-news"]
     }
   }
 }
@@ -156,7 +146,7 @@ MCP servers are launched by the MCP client (Claude Desktop, Claude Code, Cursor)
   "mcpServers": {
     "tw-news": {
       "command": "uvx",
-      "args": ["mcp-tw-news"],
+      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-tw-news.git", "mcp-tw-news"],
       "env": {
         "CONFIG_FILE": "/absolute/path/to/sources.resolved.yaml"
       }
@@ -184,6 +174,18 @@ uv run python scripts/bootstrap/resolve_feed_urls.py
 ```
 
 The script writes `config/sources.resolved.yaml`, only updates known `feed_id`s, and exits non-zero if enabled feeds remain unresolved.
+
+## Tools (7)
+
+| Tool | Description |
+|---|---|
+| `list_sources` | List registered media sources. Returns `total` and `sources[]` with `id`, `name`, `enabled`, `is_official`, and `available_categories_count`. |
+| `list_feeds` | List feeds, optionally filtered by `source_id`. Returns `feed_id`, `source_id`, `source_name`, `title`, `category`, `enabled`, and `is_placeholder_url`. |
+| `fetch_feed` | Fetch normalized articles from one feed by `feed_id`. Accepts `limit` (capped at 100) and `force_refresh`; returns `fetched_at`, `from_cache`, `limit`, and `articles[]`. |
+| `fetch_latest_news` | Aggregate latest articles across feeds. Optional filters: `source_ids`, `categories`, `since`, and `limit` (capped at 200). Deduplicates by normalized URL and returns `items[]` plus per-feed `errors[]`. |
+| `get_article` | Return metadata and summary for an article already seen in the current server process by `article_id`. This does not fetch full article text. |
+| `get_feed_health` | Return feed health for all feeds or one `feed_id`, including `status`, `consecutive_failures`, `last_error`, latency, timestamps, and `is_stale`. |
+| `refresh_sources` | Force-refresh feeds, optionally limited to `source_ids`. Returns per-feed counts, errors, and skip reasons. |
 
 ## Example Tool Usage
 
