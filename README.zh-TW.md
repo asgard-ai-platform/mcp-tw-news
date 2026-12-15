@@ -26,8 +26,6 @@
 
 ### 安裝
 
-本套件尚未發布至 PyPI，因此以下指令都是直接從 GitHub 安裝。
-
 **環境需求**
 
 - Python `3.10+`
@@ -37,15 +35,15 @@
 #### 方式 1 — `uvx`（不安裝，按需執行）
 
 ```bash
-uvx --from git+https://github.com/asgard-ai-platform/mcp-tw-news.git mcp-tw-news
+uvx mcp-tw-news
 ```
 
 #### 方式 2 — `pip` / `uv pip`
 
 ```bash
-pip install git+https://github.com/asgard-ai-platform/mcp-tw-news.git
+pip install mcp-tw-news
 # or
-uv pip install git+https://github.com/asgard-ai-platform/mcp-tw-news.git
+uv pip install mcp-tw-news
 ```
 
 安裝後可直接使用 `mcp-tw-news` 指令。
@@ -78,7 +76,7 @@ python3 -m venv .venv
   "mcpServers": {
     "tw-news": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-tw-news.git", "mcp-tw-news"]
+      "args": ["mcp-tw-news"]
     }
   }
 }
@@ -111,7 +109,7 @@ python3 -m venv .venv
   "mcpServers": {
     "tw-news": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-tw-news.git", "mcp-tw-news"]
+      "args": ["mcp-tw-news"]
     }
   }
 }
@@ -126,7 +124,7 @@ python3 -m venv .venv
   "mcpServers": {
     "tw-news": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-tw-news.git", "mcp-tw-news"]
+      "args": ["mcp-tw-news"]
     }
   }
 }
@@ -146,7 +144,7 @@ MCP server 是由 client（Claude Desktop、Claude Code、Cursor）啟動的，�
   "mcpServers": {
     "tw-news": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-tw-news.git", "mcp-tw-news"],
+      "args": ["mcp-tw-news"],
       "env": {
         "CONFIG_FILE": "/absolute/path/to/sources.resolved.yaml"
       }

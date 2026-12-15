@@ -26,8 +26,6 @@ An MCP server for aggregating Taiwan news RSS feeds, exposing normalized AI-call
 
 ### Install
 
-This package is not yet published on PyPI, so the commands below install directly from GitHub.
-
 **Requirements**
 
 - Python `3.10+`
@@ -37,15 +35,15 @@ This package is not yet published on PyPI, so the commands below install directl
 #### Option 1 — `uvx` (no install, runs on demand)
 
 ```bash
-uvx --from git+https://github.com/asgard-ai-platform/mcp-tw-news.git mcp-tw-news
+uvx mcp-tw-news
 ```
 
 #### Option 2 — `pip` / `uv pip`
 
 ```bash
-pip install git+https://github.com/asgard-ai-platform/mcp-tw-news.git
+pip install mcp-tw-news
 # or
-uv pip install git+https://github.com/asgard-ai-platform/mcp-tw-news.git
+uv pip install mcp-tw-news
 ```
 
 After install, the `mcp-tw-news` console script is available.
@@ -78,7 +76,7 @@ Add to your project's `.mcp.json`:
   "mcpServers": {
     "tw-news": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-tw-news.git", "mcp-tw-news"]
+      "args": ["mcp-tw-news"]
     }
   }
 }
@@ -111,7 +109,7 @@ or `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
   "mcpServers": {
     "tw-news": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-tw-news.git", "mcp-tw-news"]
+      "args": ["mcp-tw-news"]
     }
   }
 }
@@ -126,7 +124,7 @@ or `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
   "mcpServers": {
     "tw-news": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-tw-news.git", "mcp-tw-news"]
+      "args": ["mcp-tw-news"]
     }
   }
 }
@@ -146,7 +144,7 @@ MCP servers are launched by the MCP client (Claude Desktop, Claude Code, Cursor)
   "mcpServers": {
     "tw-news": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-tw-news.git", "mcp-tw-news"],
+      "args": ["mcp-tw-news"],
       "env": {
         "CONFIG_FILE": "/absolute/path/to/sources.resolved.yaml"
       }
